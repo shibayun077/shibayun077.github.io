@@ -6,6 +6,19 @@
 <title>差一點工坊</title>
 <meta name="description" content="差一點工坊，一人獨立遊戲工作室。方塊露營、百鬼注連、昭和遊技場、魔物保險公司。">
 <meta name="theme-color" content="#f5eddf">
+<link rel="canonical" href="https://shibayun077.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="差一點工坊">
+<meta property="og:title" content="差一點工坊">
+<meta property="og:description" content="一個人做遊戲。方塊露營、百鬼注連、昭和遊技場、魔物保險公司。">
+<meta property="og:url" content="https://shibayun077.github.io/">
+<meta property="og:image" content="https://shibayun077.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="差一點工坊：九宮格裡的紅方塊差一點放回原位">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/logo.png">
 <style>
 @font-face { font-family: "Studio"; src: url("font.woff") format("woff"); font-weight: 100 900; font-display: swap; }
@@ -41,6 +54,8 @@ h2 { font-weight: 900; font-size: clamp(34px, 4.6vw, 52px); line-height: 1.2; }
 .pair h2 { font-size: clamp(28px, 3.4vw, 38px); }
 .crooked { transform: rotate(8deg) translate(6px, 4px); }
 
+.lang { position: absolute; top: 20px; right: max(20px, calc((100% - 1080px) / 2)); z-index: 2; font: inherit; font-size: 15px; font-weight: 700; color: var(--ink); background: none; border: 2px solid var(--ink); border-radius: 999px; padding: 6px 16px; cursor: pointer; }
+.lang:hover { background: var(--ink); color: var(--paper); }
 footer { border-top: 2px solid var(--slot); padding: 32px 0 48px; font-size: 15px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; color: var(--soft); }
 footer span:first-child { margin-right: auto; }
 footer a { padding: 8px 0; }
@@ -55,70 +70,114 @@ footer a { padding: 8px 0; }
 </style>
 </head>
 <body>
+<button class="lang" id="lang" type="button" lang="en">EN</button>
 <main>
   <header class="hero">
     <div>
       <h1><span>差一點</span><span>工坊</span></h1>
-      <p class="say" id="say" aria-live="polite">一個人做遊戲。</p>
+      <p class="say" id="say" aria-live="polite" data-i18n="say">一個人做遊戲。</p>
     </div>
     <div class="board" id="board">
       <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="slot"></i>
-      <button class="tile" id="tile" type="button" aria-label="把紅方塊放回去"></button>
+      <button class="tile" id="tile" type="button" aria-label="把紅方塊放回去" data-i18n-label="tile"></button>
     </div>
   </header>
 
   <section class="game">
     <div>
       <img class="icon" src="img/camp.webp" alt="" width="112" height="112">
-      <h2>方塊露營</h2>
-      <p>點方塊，拆出藏在底下的像素畫。</p>
-      <p class="state">Android 封閉測試中</p>
+      <h2 data-i18n="campName">方塊露營</h2>
+      <p data-i18n="camp">點方塊，拆出藏在底下的像素畫。</p>
+      <p class="state" data-i18n="closed">Android 封閉測試中</p>
     </div>
     <div class="shots">
-      <img src="img/camp-1.webp" alt="方塊露營的關卡畫面" width="540" height="960" loading="lazy">
-      <img src="img/camp-2.webp" alt="方塊露營的營地畫面" width="540" height="960" loading="lazy">
+      <img src="img/camp-1.webp" alt="方塊露營的關卡畫面" data-i18n-alt="campShot1" width="540" height="960" loading="lazy">
+      <img src="img/camp-2.webp" alt="方塊露營的營地畫面" data-i18n-alt="campShot2" width="540" height="960" loading="lazy">
     </div>
   </section>
 
   <section class="game">
     <div>
       <img class="icon" src="img/kekkai.webp" alt="" width="112" height="112">
-      <h2>百鬼注連</h2>
-      <p>跟一隻嘴很壞的黑貓，用紅線封印妖怪。</p>
-      <p class="state">Android 封閉測試中</p>
+      <h2 data-i18n="kekkaiName">百鬼注連</h2>
+      <p data-i18n="kekkai">跟一隻嘴很壞的黑貓，用紅線封印妖怪。</p>
+      <p class="state" data-i18n="closed">Android 封閉測試中</p>
     </div>
     <div class="shots">
-      <img src="img/kekkai-1.webp" alt="百鬼注連的盤面" width="540" height="960" loading="lazy">
-      <img src="img/kekkai-2.webp" alt="百鬼注連的妖怪現身畫面" width="540" height="960" loading="lazy">
+      <img src="img/kekkai-1.webp" alt="百鬼注連的盤面" data-i18n-alt="kekkaiShot1" width="540" height="960" loading="lazy">
+      <img src="img/kekkai-2.webp" alt="百鬼注連的妖怪現身畫面" data-i18n-alt="kekkaiShot2" width="540" height="960" loading="lazy">
     </div>
   </section>
 
   <div class="pair">
     <section class="game">
       <img class="icon" src="img/showa.webp" alt="" width="112" height="112">
-      <h2>昭和遊技場</h2>
-      <p>改裝彈珠台，還清每一波帳單。</p>
-      <p class="state">Android 測試中</p>
+      <h2 data-i18n="showaName">昭和遊技場</h2>
+      <p data-i18n="showa">改裝彈珠台，還清每一波帳單。</p>
+      <p class="state" data-i18n="testing">Android 測試中</p>
     </section>
     <section class="game">
       <img class="icon crooked" src="img/monster.webp" alt="" width="112" height="112">
-      <h2>魔物保險公司</h2>
-      <p>在保險公司上班，客戶全是魔物。</p>
-      <p class="state">製作中</p>
+      <h2 data-i18n="monsterName">魔物保險公司</h2>
+      <p data-i18n="monster">在保險公司上班，客戶全是魔物。</p>
+      <p class="state" data-i18n="wip">製作中</p>
     </section>
   </div>
 </main>
 
 <footer>
   <span>© 2026 差一點工坊</span>
-  <span>隱私權政策</span>
-  <a href="https://block-camp-game.netlify.app/privacy.html">方塊露營</a>
-  <a href="https://shimenawa-game.netlify.app/privacy.html">百鬼注連</a>
-  <a href="https://candid-medovik-a8c730.netlify.app/privacy.html">昭和遊技場</a>
+  <span data-i18n="privacy">隱私權政策</span>
+  <a href="https://block-camp-game.netlify.app/privacy.html" data-i18n="campName">方塊露營</a>
+  <a href="https://shimenawa-game.netlify.app/privacy.html" data-i18n="kekkaiName">百鬼注連</a>
+  <a href="https://candid-medovik-a8c730.netlify.app/privacy.html" data-i18n="showaName">昭和遊技場</a>
 </footer>
 
 <script>
 (function () {
+  // 中英切換：中文寫在 HTML 裡（給搜尋引擎），英文放這裡；?lang=en 可直接開英文
+  const EN = {
+    say: 'One person, making games.', tile: 'Put the red block back',
+    almost: 'Almost.', far: 'Not even close.',
+    campName: 'Block Camp', camp: 'Tap blocks to uncover the pixel art hidden underneath.',
+    kekkaiName: 'Shimenawa', kekkai: 'Seal yokai with a red thread, alongside a foul-mouthed black cat.',
+    showaName: 'Showa Parlor', showa: 'Mod a pinball machine and pay off every wave of bills.',
+    monsterName: 'Monster Claims Desk', monster: 'An office job at an insurance company where every client is a monster.',
+    closed: 'Android closed testing', testing: 'Android testing', wip: 'In development',
+    privacy: 'Privacy policy',
+    campShot1: 'A Block Camp level', campShot2: 'The Block Camp campsite',
+    kekkaiShot1: 'A Shimenawa board', kekkaiShot2: 'A yokai appears in Shimenawa'
+  };
+  const ZH = { almost: '差一點。', far: '差很多。', title: document.title };
+  const zhText = new Map(), zhAttr = new Map();
+  document.querySelectorAll('[data-i18n]').forEach(el => zhText.set(el, el.textContent));
+  document.querySelectorAll('[data-i18n-alt],[data-i18n-label]').forEach(el => zhAttr.set(el, [el.alt, el.getAttribute('aria-label')]));
+  let lang = 'zh';
+  const T = k => (lang === 'en' ? EN : ZH)[k];
+  const btn = document.getElementById('lang');
+  const setLang = l => {
+    lang = l;
+    document.documentElement.lang = l === 'en' ? 'en' : 'zh-Hant';
+    document.title = l === 'en' ? '差一點工坊 · Games by one person' : ZH.title;
+    zhText.forEach((zh, el) => { el.textContent = l === 'en' ? EN[el.dataset.i18n] : zh; });
+    zhAttr.forEach(([alt, label], el) => {
+      if (el.dataset.i18nAlt) el.alt = l === 'en' ? EN[el.dataset.i18nAlt] : alt;
+      if (el.dataset.i18nLabel) el.setAttribute('aria-label', l === 'en' ? EN[el.dataset.i18nLabel] : label);
+    });
+    btn.textContent = l === 'en' ? '中文' : 'EN';
+    btn.lang = l === 'en' ? 'zh-Hant' : 'en';
+    btn.setAttribute('aria-label', l === 'en' ? '切換成中文' : 'Switch to English');
+  };
+  btn.addEventListener('click', () => {
+    const l = lang === 'en' ? 'zh' : 'en';
+    try { localStorage.setItem('lang', l); } catch (e) {}
+    setLang(l);
+  });
+  const q = new URLSearchParams(location.search).get('lang');
+  let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+  const pick = q === 'en' || q === 'zh' ? q : saved || (/^zh/i.test(navigator.language || '') ? 'zh' : 'en');
+  setLang(pick);
+
   const tile = document.getElementById('tile'), say = document.getElementById('say');
   // 靠近格子時的停法：每次都差一點（位移為方塊邊長的比例）
   const near = [[.05, .03, 4], [-.04, .05, -5], [.03, -.05, 6], [-.05, -.03, -3]];
@@ -129,7 +188,7 @@ footer a { padding: 8px 0; }
     tile.style.setProperty('--y', y * 100 + '%');
     tile.style.setProperty('--r', r + 'deg');
   };
-  const miss = () => { const p = near[n++ % near.length]; put(p[0], p[1], p[2]); say.textContent = '差一點。'; };
+  const miss = () => { const p = near[n++ % near.length]; put(p[0], p[1], p[2]); say.textContent = T('almost'); };
   tile.addEventListener('pointerdown', e => {
     tile.setPointerCapture(e.pointerId);
     start = { px: e.clientX, py: e.clientY, x, y, s: tile.offsetWidth };
@@ -146,7 +205,7 @@ footer a { padding: 8px 0; }
     start = null; tile.classList.remove('held');
     if (!moved) return;
     if (Math.hypot(x, y) < .6) miss();
-    else { put(.19, .21, 15); say.textContent = '差很多。'; }
+    else { put(.19, .21, 15); say.textContent = T('far'); }
   };
   tile.addEventListener('pointerup', drop);
   tile.addEventListener('pointercancel', drop);
