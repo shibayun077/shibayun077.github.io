@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>差一點工坊</title>
-<meta name="description" content="差一點工坊，一人獨立遊戲工作室。方塊露營、百鬼注連、昭和遊技場、魔物保險公司。">
+<title>差一點工坊 Near Miss Studio</title>
+<meta name="description" content="差一點工坊（Near Miss Studio），一人獨立遊戲工作室。方塊露營、百鬼注連、昭和遊技場、魔物保險公司。">
 <meta name="theme-color" content="#f5eddf">
 <link rel="canonical" href="https://shibayun077.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="差一點工坊">
-<meta property="og:title" content="差一點工坊">
+<meta property="og:site_name" content="差一點工坊 Near Miss Studio">
+<meta property="og:title" content="差一點工坊 Near Miss Studio">
 <meta property="og:description" content="一個人做遊戲。方塊露營、百鬼注連、昭和遊技場、魔物保險公司。">
 <meta property="og:url" content="https://shibayun077.github.io/">
 <meta property="og:image" content="https://shibayun077.github.io/img/og.png">
@@ -32,7 +32,8 @@ main, footer { width: min(1080px, 100% - 40px); margin-inline: auto; }
 .hero { min-height: min(100svh, 820px); display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; padding: 48px 0; }
 h1 { font-weight: 900; font-size: clamp(54px, 8.4vw, 104px); line-height: 1.08; }
 h1 span { display: block; }
-.say { margin-top: 20px; font-size: 18px; color: var(--soft); min-height: 1.6em; }
+.alias { margin-top: 14px; font-size: clamp(20px, 2.4vw, 26px); font-weight: 700; letter-spacing: .02em; }
+.say { margin-top: 8px; font-size: 18px; color: var(--soft); min-height: 1.6em; }
 
 .board { --s: min(124px, 25vw); --g: calc(var(--s) * .12); position: relative; display: grid; grid-template-columns: repeat(3, var(--s)); gap: var(--g); justify-self: center; }
 .board i, .tile { width: var(--s); height: var(--s); border-radius: 13%; background: var(--ink); }
@@ -75,6 +76,7 @@ footer a { padding: 8px 0; }
   <header class="hero">
     <div>
       <h1><span>差一點</span><span>工坊</span></h1>
+      <p class="alias" lang="en">Near Miss Studio</p>
       <p class="say" id="say" aria-live="polite" data-i18n="say">一個人做遊戲。</p>
     </div>
     <div class="board" id="board">
@@ -126,7 +128,7 @@ footer a { padding: 8px 0; }
 </main>
 
 <footer>
-  <span>© 2026 差一點工坊</span>
+  <span>© 2026 差一點工坊 Near Miss Studio</span>
   <span data-i18n="privacy">隱私權政策</span>
   <a href="https://block-camp-game.netlify.app/privacy.html" data-i18n="campName">方塊露營</a>
   <a href="https://shimenawa-game.netlify.app/privacy.html" data-i18n="kekkaiName">百鬼注連</a>
@@ -158,7 +160,7 @@ footer a { padding: 8px 0; }
   const setLang = l => {
     lang = l;
     document.documentElement.lang = l === 'en' ? 'en' : 'zh-Hant';
-    document.title = l === 'en' ? '差一點工坊 · Games by one person' : ZH.title;
+    document.title = l === 'en' ? 'Near Miss Studio · 差一點工坊' : ZH.title;
     zhText.forEach((zh, el) => { el.textContent = l === 'en' ? EN[el.dataset.i18n] : zh; });
     zhAttr.forEach(([alt, label], el) => {
       if (el.dataset.i18nAlt) el.alt = l === 'en' ? EN[el.dataset.i18nAlt] : alt;
