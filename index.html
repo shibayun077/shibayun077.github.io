@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>差一點工坊</title>
+<meta name="description" content="差一點工坊，一人獨立遊戲工作室。方塊露營、百鬼注連、昭和遊技場、魔物保險公司。">
+<meta name="theme-color" content="#f5eddf">
+<link rel="icon" type="image/png" href="img/logo.png">
+<style>
+@font-face { font-family: "Studio"; src: url("font.woff") format("woff"); font-weight: 100 900; font-display: swap; }
+:root { --paper: #f5eddf; --ink: #1f2a37; --red: #e8452c; --slot: #dfd2be; --soft: #5b6470; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: "Studio", "Noto Sans TC", "Microsoft JhengHei", sans-serif; font-weight: 500; line-height: 1.6; overflow-x: hidden; }
+a { color: inherit; text-underline-offset: 4px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+main, footer { width: min(1080px, 100% - 40px); margin-inline: auto; }
+
+.hero { min-height: min(100svh, 820px); display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; padding: 48px 0; }
+h1 { font-weight: 900; font-size: clamp(54px, 8.4vw, 104px); line-height: 1.08; }
+h1 span { display: block; }
+.say { margin-top: 20px; font-size: 18px; color: var(--soft); min-height: 1.6em; }
+
+.board { --s: min(124px, 25vw); --g: calc(var(--s) * .12); position: relative; display: grid; grid-template-columns: repeat(3, var(--s)); gap: var(--g); justify-self: center; }
+.board i, .tile { width: var(--s); height: var(--s); border-radius: 13%; background: var(--ink); }
+.board .slot { background: var(--slot); }
+.tile { position: absolute; right: 0; bottom: 0; border: 0; padding: 0; background: var(--red); cursor: grab; touch-action: none; transform: translate(var(--x, 19%), var(--y, 21%)) rotate(var(--r, 15deg)); transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+.tile.held { cursor: grabbing; transition: none; }
+
+.game { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 72px 0; border-top: 2px solid var(--slot); }
+.icon { display: block; width: 112px; height: 112px; border-radius: 13%; margin-bottom: 24px; }
+h2 { font-weight: 900; font-size: clamp(34px, 4.6vw, 52px); line-height: 1.2; }
+.game p { margin-top: 10px; font-size: 18px; max-width: 22em; }
+.state { color: var(--soft); font-size: 15px !important; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.shots img { width: 100%; height: auto; display: block; border-radius: 18px; border: 3px solid var(--ink); }
+.shots img:last-child { margin-top: 40px; }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; padding: 72px 0; border-top: 2px solid var(--slot); }
+.pair .game { display: block; padding: 0; border: 0; }
+.pair h2 { font-size: clamp(28px, 3.4vw, 38px); }
+.crooked { transform: rotate(8deg) translate(6px, 4px); }
+
+footer { border-top: 2px solid var(--slot); padding: 32px 0 48px; font-size: 15px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; color: var(--soft); }
+footer span:first-child { margin-right: auto; }
+footer a { padding: 8px 0; }
+
+@media (max-width: 760px) {
+  .hero, .game, .pair { grid-template-columns: 1fr; gap: 44px; }
+  .hero { min-height: 0; padding: 56px 0 80px; }
+  .game, .pair { padding: 56px 0; }
+  footer span:first-child { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .tile { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div>
+      <h1><span>差一點</span><span>工坊</span></h1>
+      <p class="say" id="say" aria-live="polite">一個人做遊戲。</p>
+    </div>
+    <div class="board" id="board">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="slot"></i>
+      <button class="tile" id="tile" type="button" aria-label="把紅方塊放回去"></button>
+    </div>
+  </header>
+
+  <section class="game">
+    <div>
+      <img class="icon" src="img/camp.webp" alt="" width="112" height="112">
+      <h2>方塊露營</h2>
+      <p>點方塊，拆出藏在底下的像素畫。</p>
+      <p class="state">Android 封閉測試中</p>
+    </div>
+    <div class="shots">
+      <img src="img/camp-1.webp" alt="方塊露營的關卡畫面" width="540" height="960" loading="lazy">
+      <img src="img/camp-2.webp" alt="方塊露營的營地畫面" width="540" height="960" loading="lazy">
+    </div>
+  </section>
+
+  <section class="game">
+    <div>
+      <img class="icon" src="img/kekkai.webp" alt="" width="112" height="112">
+      <h2>百鬼注連</h2>
+      <p>跟一隻嘴很壞的黑貓，用紅線封印妖怪。</p>
+      <p class="state">Android 封閉測試中</p>
+    </div>
+    <div class="shots">
+      <img src="img/kekkai-1.webp" alt="百鬼注連的盤面" width="540" height="960" loading="lazy">
+      <img src="img/kekkai-2.webp" alt="百鬼注連的妖怪現身畫面" width="540" height="960" loading="lazy">
+    </div>
+  </section>
+
+  <div class="pair">
+    <section class="game">
+      <img class="icon" src="img/showa.webp" alt="" width="112" height="112">
+      <h2>昭和遊技場</h2>
+      <p>改裝彈珠台，還清每一波帳單。</p>
+      <p class="state">Android 測試中</p>
+    </section>
+    <section class="game">
+      <img class="icon crooked" src="img/monster.webp" alt="" width="112" height="112">
+      <h2>魔物保險公司</h2>
+      <p>在保險公司上班，客戶全是魔物。</p>
+      <p class="state">製作中</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <span>© 2026 差一點工坊</span>
+  <span>隱私權政策</span>
+  <a href="https://block-camp-game.netlify.app/privacy.html">方塊露營</a>
+  <a href="https://shimenawa-game.netlify.app/privacy.html">百鬼注連</a>
+  <a href="https://candid-medovik-a8c730.netlify.app/privacy.html">昭和遊技場</a>
+</footer>
+
+<script>
+(function () {
+  const tile = document.getElementById('tile'), say = document.getElementById('say');
+  // 靠近格子時的停法：每次都差一點（位移為方塊邊長的比例）
+  const near = [[.05, .03, 4], [-.04, .05, -5], [.03, -.05, 6], [-.05, -.03, -3]];
+  let x = .19, y = .21, n = 0, start = null, moved = false;
+  const put = (nx, ny, r) => {
+    x = nx; y = ny;
+    tile.style.setProperty('--x', x * 100 + '%');
+    tile.style.setProperty('--y', y * 100 + '%');
+    tile.style.setProperty('--r', r + 'deg');
+  };
+  const miss = () => { const p = near[n++ % near.length]; put(p[0], p[1], p[2]); say.textContent = '差一點。'; };
+  tile.addEventListener('pointerdown', e => {
+    tile.setPointerCapture(e.pointerId);
+    start = { px: e.clientX, py: e.clientY, x, y, s: tile.offsetWidth };
+    moved = false; tile.classList.add('held');
+  });
+  tile.addEventListener('pointermove', e => {
+    if (!start) return;
+    const dx = e.clientX - start.px, dy = e.clientY - start.py;
+    if (Math.hypot(dx, dy) > 5) moved = true;
+    if (moved) put(start.x + dx / start.s, start.y + dy / start.s, 8);
+  });
+  const drop = () => {
+    if (!start) return;
+    start = null; tile.classList.remove('held');
+    if (!moved) return;
+    if (Math.hypot(x, y) < .6) miss();
+    else { put(.19, .21, 15); say.textContent = '差很多。'; }
+  };
+  tile.addEventListener('pointerup', drop);
+  tile.addEventListener('pointercancel', drop);
+  tile.addEventListener('click', () => { if (!moved) miss(); moved = false; });
+})();
+</script>
+</body>
+</html>
