@@ -61,11 +61,11 @@ h2 { font-weight: 900; font-size: clamp(34px, 4.6vw, 52px); line-height: 1.2; }
 .pair h2 { font-size: clamp(28px, 3.4vw, 38px); }
 .crooked { transform: rotate(8deg) translate(6px, 4px); }
 
-.lang { position: absolute; top: 20px; right: max(20px, calc((100% - 1080px) / 2)); z-index: 2; font: inherit; font-size: 15px; font-weight: 700; color: var(--ink); background: none; border: 2px solid var(--ink); border-radius: 999px; padding: 6px 16px; cursor: pointer; }
+.lang { position: absolute; top: 20px; right: max(20px, calc((100% - 1080px) / 2)); z-index: 2; font: inherit; font-size: 15px; font-weight: 700; color: var(--ink); background: none; border: 2px solid var(--ink); border-radius: 999px; padding: 6px 16px; min-height: 44px; cursor: pointer; }
 .lang:hover { background: var(--ink); color: var(--paper); }
 footer { border-top: 2px solid var(--slot); padding: 32px 0 48px; font-size: 15px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; color: var(--soft); }
 footer span:first-child { margin-right: auto; }
-footer a { padding: 8px 0; }
+footer a { padding: 10px 0; }
 
 @media (max-width: 760px) {
   .hero, .game, .pair { grid-template-columns: 1fr; gap: 44px; }
@@ -113,7 +113,7 @@ footer a { padding: 8px 0; }
     </div>
     <div class="shots">
       <img src="img/kekkai-1.webp" alt="百鬼注連的盤面" data-i18n-alt="kekkaiShot1" width="540" height="960" loading="lazy">
-      <img src="img/kekkai-2.webp" alt="百鬼注連的妖怪現身畫面" data-i18n-alt="kekkaiShot2" width="540" height="960" loading="lazy">
+      <img src="img/kekkai-home.webp" alt="百鬼注連的事務所，黑貓墨丸問你牠胖不胖" data-i18n-alt="kekkaiShot2" width="540" height="960" loading="lazy">
     </div>
   </section>
 
@@ -155,7 +155,7 @@ footer a { padding: 8px 0; }
     closed: 'Android closed testing', testing: 'Android testing', wip: 'In development',
     privacy: 'Privacy policy',
     campShot1: 'A Block Camp level', campShot2: 'The Block Camp campsite',
-    kekkaiShot1: 'A Shimenawa board', kekkaiShot2: 'A yokai appears in Shimenawa'
+    kekkaiShot1: 'A Shimenawa board', kekkaiShot2: 'The Shimenawa office, where Sumimaru the cat asks: do I look fat?'
   };
   const ZH = {
     misses: ['差一點。', '又差一點。', '就差那麼一點。', '很接近了。', '這次真的差一點。', '差一點點點。', '不是你，是方塊。', '再推一次？', '快了快了。', '還是差一點。'],
