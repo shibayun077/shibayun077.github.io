@@ -52,6 +52,8 @@ h1 span { display: block; }
 h2 { font-weight: 900; font-size: clamp(34px, 4.6vw, 52px); line-height: 1.2; }
 .game p { margin-top: 10px; font-size: 18px; max-width: 22em; }
 .state { color: var(--soft); font-size: 15px !important; }
+.play { display: inline-flex; align-items: center; min-height: 48px; margin-top: 22px; padding: 8px 30px; border: 2px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 18px; font-weight: 700; text-decoration: none; }
+.play:hover { background: var(--red); border-color: var(--red); }
 .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .shots img { width: 100%; height: auto; display: block; border-radius: 18px; border: 3px solid var(--ink); }
 .shots img:last-child { margin-top: 40px; }
@@ -94,9 +96,10 @@ footer a { padding: 10px 0; }
   <section class="game">
     <div>
       <img class="icon" src="img/camp.webp" alt="" width="112" height="112">
-      <h2 data-i18n="campName">方塊露營</h2>
+      <h2 id="block-camp" data-i18n="campName">方塊露營</h2>
       <p data-i18n="camp">點方塊，拆出藏在底下的像素畫。</p>
       <p class="state" data-i18n="closed">Android 封閉測試中</p>
+      <a class="play" id="play-block-camp" href="https://nearmiss-studio.github.io/block-camp/" aria-labelledby="play-block-camp block-camp" data-i18n="play">開始玩</a>
     </div>
     <div class="shots">
       <img src="img/camp-1.webp" alt="方塊露營的關卡畫面" data-i18n-alt="campShot1" width="540" height="960" loading="lazy">
@@ -107,9 +110,10 @@ footer a { padding: 10px 0; }
   <section class="game">
     <div>
       <img class="icon" src="img/kekkai.webp" alt="" width="112" height="112">
-      <h2 data-i18n="kekkaiName">百鬼注連</h2>
+      <h2 id="shimenawa" data-i18n="kekkaiName">百鬼注連</h2>
       <p data-i18n="kekkai">跟一隻嘴很壞的黑貓，用紅線封印妖怪。</p>
       <p class="state" data-i18n="closed">Android 封閉測試中</p>
+      <a class="play" id="play-shimenawa" href="https://nearmiss-studio.github.io/shimenawa/" aria-labelledby="play-shimenawa shimenawa" data-i18n="play">開始玩</a>
     </div>
     <div class="shots">
       <img src="img/kekkai-1.webp" alt="百鬼注連的盤面" data-i18n-alt="kekkaiShot1" width="540" height="960" loading="lazy">
@@ -120,15 +124,17 @@ footer a { padding: 10px 0; }
   <div class="pair">
     <section class="game">
       <img class="icon" src="img/showa.webp" alt="" width="112" height="112">
-      <h2 data-i18n="showaName">昭和遊技場</h2>
+      <h2 id="showa-parlor" data-i18n="showaName">昭和遊技場</h2>
       <p data-i18n="showa">改裝彈珠台，還清每一波帳單。</p>
       <p class="state" data-i18n="testing">Android 測試中</p>
+      <a class="play" id="play-showa-parlor" href="https://nearmiss-studio.github.io/showa-parlor/" aria-labelledby="play-showa-parlor showa-parlor" data-i18n="play">開始玩</a>
     </section>
     <section class="game">
       <img class="icon crooked" src="img/monster.webp" alt="" width="112" height="112">
-      <h2 data-i18n="monsterName">魔物保險公司</h2>
+      <h2 id="monster-claims" data-i18n="monsterName">魔物保險公司</h2>
       <p data-i18n="monster">在保險公司上班，客戶全是魔物。</p>
       <p class="state" data-i18n="wip">製作中</p>
+      <a class="play" id="play-monster-claims" href="https://nearmiss-studio.github.io/monster-claims/" aria-labelledby="play-monster-claims monster-claims" data-i18n="play">開始玩</a>
     </section>
   </div>
 </main>
@@ -153,7 +159,7 @@ footer a { padding: 10px 0; }
     showaName: 'Showa Parlor', showa: 'Mod a pinball machine and pay off every wave of bills.',
     monsterName: 'Monster Claims Desk', monster: 'An office job at an insurance company where every client is a monster.',
     closed: 'Android closed testing', testing: 'Android testing', wip: 'In development',
-    privacy: 'Privacy policy',
+    play: 'Play', privacy: 'Privacy policy',
     campShot1: 'A Block Camp level', campShot2: 'The Block Camp campsite',
     kekkaiShot1: 'A Shimenawa board', kekkaiShot2: 'The Shimenawa office, where Sumimaru the cat asks: do I look fat?'
   };
